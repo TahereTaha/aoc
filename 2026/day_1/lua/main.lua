@@ -12,30 +12,35 @@ for raw_id in raw_text:gmatch("%d+") do
 	table.insert(content, tonumber(raw_id))
 end
 
+index = 1
 frecuencie = {}
-for k, v in pairs(content) do
-	frecuencie[v] = frecuencie[v] and frecuencie[v] + 1 or 0
+key_index = {}
+for _, v in pairs(content) do
+	if not key_index[v] then
+		print(v)
+		frecuencie[index] = {id=v, count=1}
+		key_index[v] = index
+		index = index + 1
+	else 
+		frecuencie[key_index[v]]["count"] = frecuencie[key_index[v]]["count"] + 1
+	end
 end
 
-for k, v in pairs(frecuencie) do 
-	print(string.format("the val %5d ocurs %5d", k, v))
+table.sort(frecuencie, function (t1, t2) return t1.count > t2.count end)
+
+for k, v in pairs(frecuencie) do
+	print(k, v["id"], v["count"])
 end
 
-flip_frecuencie = {}
-for k, v in pairs(content) do flip_frecuencie[v] = k end
+answere1 = frecuencie[1].id * frecuencie[2].id * frecuencie[3].id
+print("answere1: ", answere1)
 
-local counts = {}
-for _,v in pairs(frecuencie) do counts[#counts + 1] = k end
+table.sort(frecuencie, function (t1, t2) return t1.count < t2.count end)
 
-table.sort(counts)
-
-local sorted_list = {}
-for i, v in ipairs(counts) do
-	sorted_list[i] = flip_frecuencie[v]
+for k, v in pairs(frecuencie) do
+	print(k, v["id"], v["count"])
 end
 
-print("the most comon are.")
-for _, v in ipairs(sorted_list) do 
-	print("\t"..v)
-end
 
+answere2 = frecuencie[1].id * frecuencie[2].id * frecuencie[3].id
+print("answere2: ", answere2)
